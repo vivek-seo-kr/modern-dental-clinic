@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Rohit Sharma's Modern Dental Clinic | Dharamsala</title>
+    <meta name="description" content="Professional portfolio website for Dr. Rohit Sharma's Modern Dental Clinic in Dharamsala, featuring services, testimonials, and contact information.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 1.25rem;
+        }
+        .faq-item.active .faq-chevron {
+            transform: rotate(180deg);
+        }
+        .mobile-menu {
+            display: none;
+        }
+        .mobile-menu.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-[#FDFDFD] text-slate-900 font-sans selection:bg-teal-100">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight hidden sm:block">
+                        Modern Dental Clinic
+                    </span>
+                </div>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">Services</a>
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">About</a>
+                    <a href="#reviews" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">Reviews</a>
+                    <a href="#faqs" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">FAQs</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">Contact</a>
+                    <a href="tel:09816931211" class="bg-teal-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-teal-700 transition-all shadow-lg shadow-teal-600/20 flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        Call Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-toggle" class="md:hidden p-2 text-slate-600">
+                    <i data-lucide="menu" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-white border-b border-slate-100 overflow-hidden">
+            <div class="px-4 py-6 flex flex-col gap-4">
+                <a href="#services" class="mobile-link text-lg font-medium">Services</a>
+                <a href="#about" class="mobile-link text-lg font-medium">About</a>
+                <a href="#reviews" class="mobile-link text-lg font-medium">Reviews</a>
+                <a href="#faqs" class="mobile-link text-lg font-medium">FAQs</a>
+                <a href="#contact" class="mobile-link text-lg font-medium">Contact</a>
+                <a href="tel:09816931211" class="bg-teal-600 text-white px-6 py-3 rounded-xl text-center font-bold">
+                    Call Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 lg:pt-48 lg:pb-32 px-4">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-2 rounded-full text-sm font-bold mb-6">
+                    <i data-lucide="star" class="w-4 h-4 fill-teal-700"></i>
+                    4.7 Rating from 64+ Happy Patients
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] mb-6 tracking-tight">
+                    Gentle Care for Your <span class="text-teal-600 italic">Modern</span> Smile.
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
+                    Dr. Rohit Sharma provides professional dental care in Dharamsala with a focus on patient comfort, emergency commitment, and advanced treatments.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="tel:09816931211" class="bg-teal-600 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-teal-700 transition-all flex items-center justify-center gap-2 shadow-xl shadow-teal-600/20">
+                        Call for Appointment
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#contact" class="bg-white border-2 border-slate-200 text-slate-700 px-8 py-4 rounded-2xl font-bold text-lg hover:border-teal-600 hover:text-teal-600 transition-all flex items-center justify-center gap-2">
+                        Find Us
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipOzmg7eq6M9J878AqUX9tMkJpxnhdwPjV5eA8EH=s1360-w1360-h1020-rw" alt="Dr. Rohit Sharma's Modern Dental Clinic" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 hidden sm:block">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-600">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Open Now</p>
+                            <p class="text-xs text-slate-500">Closes at 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-4 tracking-tight">Our Specialized Services</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    We offer a wide range of dental treatments using modern technology and a patient-first approach.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all">
+                    <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">General Dentistry</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Comprehensive check-ups, cleanings, and preventive care for all ages.
+                    </p>
+                </div>
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all">
+                    <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Emergency Care</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Committed to handling urgent dental issues, even on off-days.
+                    </p>
+                </div>
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all">
+                    <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="star" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Cosmetic Dentistry</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Enhance your smile with whitening, veneers, and modern aesthetic treatments.
+                    </p>
+                </div>
+                <!-- Service 4 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all">
+                    <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Advanced Treatments</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Professional procedures explained clearly to ensure patient comfort.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="order-2 lg:order-1 relative">
+                <div class="aspect-square rounded-[3rem] overflow-hidden shadow-2xl rotate-3">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipPbiYtQMmcDVfQOGps7Wdv2HBBs_g_EFCChscnT=s1360-w1360-h1020-rw" alt="Dr. Rohit Sharma" class="w-full h-full object-cover -rotate-3 scale-110">
+                </div>
+                <div class="absolute top-10 -right-10 w-40 h-40 bg-teal-600 rounded-full opacity-10 blur-3xl"></div>
+            </div>
+            
+            <div class="order-1 lg:order-2">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-8 tracking-tight">Meet Dr. Rohit Sharma</h2>
+                <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                    With years of experience serving the Dharamsala community, Dr. Rohit Sharma is known for his exceptional bedside manner and commitment to patient care.
+                </p>
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-600"></i>
+                        <span class="font-medium text-slate-700">Highly professional and gentle approach</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-600"></i>
+                        <span class="font-medium text-slate-700">Committed to handling emergency cases</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-600"></i>
+                        <span class="font-medium text-slate-700">Explains procedures clearly and patiently</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-600"></i>
+                        <span class="font-medium text-slate-700">Trusted by families for generations</span>
+                    </div>
+                </div>
+                <div class="p-6 bg-teal-50 rounded-2xl border border-teal-100">
+                    <p class="italic text-teal-800 font-medium">
+                        "Dr Rohit has the BEST bedside manner of any dentist I have ever been to. Very gentle, explains what he is doing, ensures that I am comfortable."
+                    </p>
+                    <p class="mt-2 text-sm text-teal-600 font-bold">— Astha Gupta, Patient</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div>
+                    <h2 class="text-3xl lg:text-5xl font-bold mb-4 tracking-tight">Patient Experiences</h2>
+                    <p class="text-slate-400 max-w-xl">
+                        Don't just take our word for it. Here's what our patients have to say about their visits to the clinic.
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+                    <div class="text-4xl font-bold text-teal-400">4.7</div>
+                    <div>
+                        <div class="flex text-yellow-400">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">64 Google Reviews</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6 leading-relaxed italic">"Excellent doctor! Despite it being his off day, he came all the way to handle emergency with great care. Highly committed and provided the exact treatment required. Thank you for your service 🙏🏻"</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold">Japneet Bakhshi</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest">5 months ago</span>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6 leading-relaxed italic">"Dr Rohit has the BEST bedside manner of any dentist I have ever been to. Very gentle, explains what he is doing, ensures that I am comfortable. I have been visiting him since i was a child and he still remains my go to doctor for any dental related issue."</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold">Astha Gupta</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest">7 years ago</span>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition-colors">
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6 leading-relaxed italic">"It was an excellent experience truly! Extremely professional doctor.. and explained things well before the treatment. Taking appointments are also easy. Will recommend every one to opt for this clinic. 👍✌🏻"</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold">Shikha Sharma</span>
+                        <span class="text-xs text-slate-500 uppercase tracking-widest">5 years ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section id="faqs" class="py-24 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-4 tracking-tight">Frequently Asked Questions</h2>
+                <p class="text-slate-600">
+                    Find answers to common questions about our clinic and services.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all hover:border-teal-200">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+                        <span class="font-bold text-slate-800">What are the clinic's working hours?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-slate-600 text-sm leading-relaxed">
+                        <div class="border-t border-slate-50 pt-4">
+                            We are open Monday through Saturday from 10:00 AM to 6:00 PM. We are closed on Sundays, except for emergency cases.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all hover:border-teal-200">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+                        <span class="font-bold text-slate-800">Do you handle dental emergencies?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-slate-600 text-sm leading-relaxed">
+                        <div class="border-t border-slate-50 pt-4">
+                            Yes, Dr. Rohit is highly committed to handling emergencies. Even on off-days, he makes an effort to attend to urgent cases with great care.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all hover:border-teal-200">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+                        <span class="font-bold text-slate-800">Where is the clinic located?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-slate-600 text-sm leading-relaxed">
+                        <div class="border-t border-slate-50 pt-4">
+                            The clinic is located at 269, Civil lines (kachehri), opposite Dayanand Model School, backside of Hotel Centre Point, Dharamsala, Himachal Pradesh.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all hover:border-teal-200">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+                        <span class="font-bold text-slate-800">How can I book an appointment?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-slate-600 text-sm leading-relaxed">
+                        <div class="border-t border-slate-50 pt-4">
+                            You can easily book an appointment by calling us directly at 098169 31211. We recommend calling in advance to secure your preferred time slot.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all hover:border-teal-200">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+                        <span class="font-bold text-slate-800">What should I expect during my first visit?</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-slate-600 text-sm leading-relaxed">
+                        <div class="border-t border-slate-50 pt-4">
+                            During your first visit, Dr. Rohit will perform a comprehensive check-up, explain any necessary treatments clearly, and ensure you are comfortable throughout the process.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col items-center text-center mb-16">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6 tracking-tight">Get in Touch</h2>
+                <p class="text-slate-600 text-lg max-w-2xl">
+                    Located in the heart of Dharamsala, we are easily accessible for all your dental needs. Reach out to us for appointments or inquiries.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Clinic Address</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">269, Civil lines (kachehri) opp. Dayanand model school, Backside Hotel centre point Dharamshala (H.P, Himachal Pradesh 176215</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="phone" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Phone Number</h4>
+                    <p class="text-slate-600 text-lg font-semibold">098169 31211</p>
+                    <a href="tel:09816931211" class="mt-4 text-teal-600 font-bold hover:underline">Call Now</a>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Working Hours</h4>
+                    <p class="text-slate-600 text-sm">Mon - Sat: 10:00 AM - 6:00 PM</p>
+                    <p class="text-slate-600 text-sm">Sunday: Closed (Emergency only)</p>
+                </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div class="max-w-4xl mx-auto aspect-video bg-slate-100 rounded-[2rem] overflow-hidden border border-slate-200 relative group cursor-pointer">
+                <img src="https://picsum.photos/seed/dharamshala-map/1200/600" alt="Map Location" class="w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="bg-white px-8 py-4 rounded-full shadow-2xl font-bold flex items-center gap-3 transform group-hover:scale-105 transition-transform">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-red-500"></i>
+                        Open in Google Maps
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 pt-20 pb-10 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center text-white">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight">Modern Dental Clinic</span>
+                    </div>
+                    <p class="text-slate-500 max-w-sm leading-relaxed mb-8">
+                        Providing modern dental solutions with a touch of traditional care in the beautiful city of Dharamsala. Your smile is our priority.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:text-teal-600 hover:border-teal-600 transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:text-teal-600 hover:border-teal-600 transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:text-teal-600 hover:border-teal-600 transition-all">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-6">Quick Links</h5>
+                    <ul class="space-y-4 text-slate-500 text-sm">
+                        <li><a href="#services" class="hover:text-teal-600 transition-colors">Services</a></li>
+                        <li><a href="#about" class="hover:text-teal-600 transition-colors">About Dr. Rohit</a></li>
+                        <li><a href="#reviews" class="hover:text-teal-600 transition-colors">Patient Reviews</a></li>
+                        <li><a href="#faqs" class="hover:text-teal-600 transition-colors">FAQs</a></li>
+                        <li><a href="#contact" class="hover:text-teal-600 transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold mb-6">Contact</h5>
+                    <ul class="space-y-4 text-slate-500 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 shrink-0 text-teal-600"></i>
+                            <span>269, Civil lines (kachehri) opp. Dayanand model school, Dharamsala</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 shrink-0 text-teal-600"></i>
+                            <span>098169 31211</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
+                <p>© 2026 Dr. Rohit Sharma's Modern Dental Clinic. All rights reserved.</p>
+                <div class="flex gap-8">
+                    <a href="#" class="hover:text-slate-600">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-600">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            const isActive = mobileMenu.classList.toggle('active');
+            if (isActive) {
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // FAQ Accordion
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const item = toggle.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
